@@ -1386,7 +1386,8 @@ until it is back.)* *(Later on 2026-11-01: it is back, the last bullet below.)*
 - **Step 5, done 2026-11-01.** The user's `diskutil list external physical` on this Mac, pasted, reads
   `/dev/disk9`, *1.0 TB, with `Test_Drive`, 1000.0 GB, on disk9s2. `/Volumes/Test_Drive` was there at
   11:20:50, and `/Volumes` had last changed at 11:19. **Not read yet: the USB serial.** The drive is the
-  1 TB scratch T5 by its size and volume name until 5g's first gate resolves it by serial. **Not
+  1 TB scratch T5 by its size and volume name until 5g's first gate resolves it by serial. *(It did, 2026-11-01 at
+  11:30: Samsung Portable SSD T5, `12345686DAA9`, disk9.)* **Not
   recorded: the eject on the Mac mini.** Its output did not come back, and the record is the user's
   *"T5 is back"*. *What it is true of:* that listing, that day; a BSD name moves at a replug, so nothing
   relies on disk9. Disk6 in the 2026-10-31 snapshot is the Mac mini's numbering, not this Mac's.
@@ -1475,6 +1476,9 @@ the install here and the four hardware gates, which needs the user's approval;**
 - **On the Mac mini:** as the 2026-10-31 snapshot below says, less the drive. It was not read again.
 - **On this Mac:** the 1 TB scratch T5 at disk9, with `Test_Drive` mounted, and the whole evidence in
   `USBDriveTester-rewalk/`, untracked. Installed here is still `ed695b8f…`, until 5g.
+
+*(Later on 2026-11-01: 5g was approved, and `71393567…` is installed here since 11:25:35, with the drive's
+serial read as `12345686DAA9` by the first gate — `PROGRESS.md`, *Step 16, chunk 5g*.)*
 
 **Where the walk stands — a snapshot, 2026-10-31 about 14:00, as items 6 and 7 were recorded.** Items
 0–7 are walked. **Two things are open:** the user's decision on another artefact, put to them at this
