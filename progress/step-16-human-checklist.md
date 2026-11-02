@@ -1,5 +1,7 @@
 # Step 16 — the human checklist
 
+> *2026-11-02: the evidence folders this file names moved into the repository as `evidence/`, git-ignored. The paths below stay as written, and [`evidence/README.md`](../evidence/README.md) has the old-to-new table. `/Users/Shared/USBDriveTester-rewalk/` is the folder on the Mac mini, and did not move.*
+
 > **STATUS, 2026-11-02: RE-CUT AT CHUNK 5e FOR THE RE-WALK; THE RE-WALK, CHUNK 5f, APPROVED BY THE
 > USER 2026-10-13 — ITEM 0.1 PASSED ON THIS MAC; ITEMS 0.2–3 WALKED 2026-10-13, 14 AND 29, WHERE 0.2'S
 > `ls` ROW FAILED AND THE WALK WENT ON BY THE USER'S DECISION, 1.1 IS A REFUSAL, AND 0.3, 0.4, 1.2,
@@ -1496,7 +1498,7 @@ record's close, and item 7's step 5, which waits for it. 5g and chunk 6 follow.
     12:59:03.
   - `/Users/Shared/USBDriveTester-rewalk/` holds its files. The Drop Box holds copies, and still the
     misnamed `log-stream-2026-10-14.txt`.
-- **On this Mac,** `USBDriveTester-rewalk/` at the repository's root holds the whole evidence, untracked.
+- **On this Mac,** `USBDriveTester-rewalk/` at the repository's root holds the whole evidence, untracked. *(2026-11-02: it is now `evidence/step-16/clean-mac-rewalk-6642488-2026-10-13-to-31/`, still untracked.)*
 
 *(2026-11-01: the first of that snapshot's two open things is closed. The user decided, *"Finish on
 71393567…"*, so no other artefact is built and nothing is re-walked. Item 7's step 5 is what is open; then
@@ -1683,7 +1685,7 @@ button's walk's from `log-show-button.txt`, on the store's clock.
   first. *(2026-11-01: it came, finish on this artefact, so the drive comes home. It did, the same day.)*
 
 **Evidence so far**, copied to this Mac 2026-10-14 at about 15:20, to
-`/Volumes/1TB_UGreen/AI_Stuff/claude-code-folder/USBDriveTester-rewalk/`:
+`/Volumes/1TB_UGreen/AI_Stuff/claude-code-folder/USBDriveTester-rewalk/` *(2026-11-02: now `evidence/step-16/clean-mac-rewalk-partial-copy-2026-10-14/`)*:
 
 | File | What |
 |---|---|
@@ -2030,4 +2032,4 @@ ran in a window `script` was not recording, and their output was not kept. What 
   stopped about 12:47. 1.3, the extra `ls` and item 7 ran in another window.
 - **The drive:** the 1 TB scratch T5 was never attached to the clean Mac.
 - **The folder:** it came back as `USBDriveTester-evidence/step-16/USBDriveTester-clean-mac/`; the
-  user put it there directly.
+  user put it there directly. *(2026-11-02: it is now `evidence/step-16/clean-mac-walk-a7eee6c-2026-10-12/`.)*

@@ -429,14 +429,19 @@ by hand, rather than being quietly assumed.
 
 | Path | What it is |
 |---|---|
+| [`RELEASE_NOTES.md`](RELEASE_NOTES.md) · [`Quick_Start_Guide.md`](Quick_Start_Guide.md) | What release 1.0 tells a user, and how to install, run and remove it. [`quick-start-screenshots/`](quick-start-screenshots/) holds the guide's pictures |
 | [`CONSTRAINTS.md`](CONSTRAINTS.md) | **The highest-value file here.** Measured behaviour that binds design, settled decisions not to re-open, and the lessons already paid for |
 | [`BUILD-PLAN.md`](BUILD-PLAN.md) | The 16-step plan, each step's verification gate, the process gotchas, the test hardware |
 | [`PROGRESS.md`](PROGRESS.md) | What stands: no step is in progress |
-| [`ADR-001-usb-drive-tester.md`](ADR-001-usb-drive-tester.md) | The architecture decision record |
-| [`functional-requirements-usb-drive-tester.md`](functional-requirements-usb-drive-tester.md) · [`nonfunctional-requirements-usb-drive-tester.md`](nonfunctional-requirements-usb-drive-tester.md) | The requirements, with dated amendment entries where a decision changed one |
+| [`requirements/product-brief-usb-drive-tester.md`](requirements/product-brief-usb-drive-tester.md) | The product brief: the goal and the background it came from |
+| [`requirements/ADR-001-usb-drive-tester.md`](requirements/ADR-001-usb-drive-tester.md) | The architecture decision record |
+| [`requirements/functional-requirements-usb-drive-tester.md`](requirements/functional-requirements-usb-drive-tester.md) · [`requirements/nonfunctional-requirements-usb-drive-tester.md`](requirements/nonfunctional-requirements-usb-drive-tester.md) | The requirements, with dated amendment entries where a decision changed one |
 | [`USBDriveTester/`](USBDriveTester/) | The Xcode project: app target, helper target, test target |
 | [`scripts/`](scripts/) · [`tools/`](tools/) | The verification harness |
 | [`progress/`](progress/) | Archived per-step history — for *"why was it done that way?"* |
+| [`evidence/`](evidence/README.md) | Walk logs, gate captures and screenshots, kept on the development Mac and never published. Only its README is in the repository |
+| [`CLAUDE.md`](CLAUDE.md) · [`claude-md-test/`](claude-md-test/) | The working agreement for Claude Code sessions, and a behavioural test of it |
+| `build/` | Release builds, git-ignored |
 
 The full account of each increment lives in its **commit message**; `PROGRESS.md` carries a
 summary and the hash.

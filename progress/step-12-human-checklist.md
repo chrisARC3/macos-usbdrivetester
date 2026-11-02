@@ -1,5 +1,7 @@
 # Step 12 — the human checklist
 
+> *2026-11-02: the evidence folders this file names moved into the repository as `evidence/`, git-ignored. The paths below stay as written, and [`evidence/README.md`](../evidence/README.md) has the old-to-new table.*
+
 > **STATUS, 2026-09-11: ALL FIVE CHUNKS CLOSED — chunks 1–4 WALKED; chunk 5 DISCHARGED, by user
 > decision, from chunk 3's log.** Chunks 1 and 2 passed **2026-09-08** against `55a5c71` (chunk 1
 > with its debug hook, chunk 2 without); chunk 3 aborted that day on a shipped defect, fixed at 7f,

@@ -39,11 +39,11 @@ The app needs its privileged helper to read and write a drive's raw device.
 
 1. Press **Register Helper**.
 
-   ![The app's window saying the privileged helper is not installed yet, with Register Helper and Quit buttons](quick-start/register-helper.png)
+   ![The app's window saying the privileged helper is not installed yet, with Register Helper and Quit buttons](quick-start-screenshots/register-helper.png)
 
 2. The window changes to say the helper is waiting for your approval. macOS may also post a notification about a background item. Press **Open Login Items…**.
 
-   ![The app's window saying the privileged helper is waiting for your approval, with Open Login Items and Quit buttons](quick-start/waiting-for-approval.png)
+   ![The app's window saying the privileged helper is waiting for your approval, with Open Login Items and Quit buttons](quick-start-screenshots/waiting-for-approval.png)
 
 3. In System Settings, switch USBDriveTester on, and authenticate when asked.
 4. Switch back to the app. The window checks again by itself and clears, and the device list shows.
@@ -52,18 +52,18 @@ The app needs its privileged helper to read and write a drive's raw device.
 
 1. Plug in the drive and select it in the list. Check the serial number in the **Selected device** pane. `disk6` in the picture is only where the drive is right now, and it can name a different drive after a replug.
 
-   ![The main window with a 1 TB drive selected, showing its capacity, serial number and the Start button](quick-start/drive-selected.png)
+   ![The main window with a 1 TB drive selected, showing its capacity, serial number and the Start button](quick-start-screenshots/drive-selected.png)
 
 2. Leave **I/O size** at 4 MiB unless you have a reason to change it. **On failure** chooses whether the run logs each failed range and carries on, or stops at the first error. Both are fixed once a run starts.
 3. Press **Start**. Read the **Before you start** sheet, check that its question names your drive, and press **Proceed**.
 
-   ![The Before you start sheet, naming the drive by capacity, model and serial, with its warnings and the Cancel and Proceed buttons](quick-start/before-you-start.png)
+   ![The Before you start sheet, naming the drive by capacity, model and serial, with its warnings and the Cancel and Proceed buttons](quick-start-screenshots/before-you-start.png)
 
 ## 5. Grant Full Disk Access
 
 The first Start on a Mac stops here, before anything is written, and the drive stays mounted.
 
-![The app's alert saying Full Disk Access has not been granted, with Open Full Disk Access Settings and Cancel Test buttons](quick-start/full-disk-access.png)
+![The app's alert saying Full Disk Access has not been granted, with Open Full Disk Access Settings and Cancel Test buttons](quick-start-screenshots/full-disk-access.png)
 
 1. Press **Open Full Disk Access Settings…**. System Settings opens at that list.
 2. Switch USBDriveTester on. On the walk it was already listed, switched off. If it is not listed, add `/Applications/USBDriveTester.app` with the plus button.
@@ -73,7 +73,7 @@ The first Start on a Mac stops here, before anything is written, and the drive s
 
 ## 6. While it runs
 
-![The main window during a run, showing progress, time remaining, and read, write and R-W-R-C rates](quick-start/run-under-way.png)
+![The main window during a run, showing progress, time remaining, and read, write and R-W-R-C rates](quick-start-screenshots/run-under-way.png)
 
 - The drive's volumes are unmounted for the run and mount again afterwards.
 - The app keeps the Mac awake, though the display may sleep.
@@ -84,7 +84,7 @@ The first Start on a Mac stops here, before anything is written, and the drive s
 
 When the run ends, the report opens.
 
-![The run report, headed Completed with no currently-unreadable blocks found, with Export report and Done buttons](quick-start/report.png)
+![The run report, headed Completed with no currently-unreadable blocks found, with Export report and Done buttons](quick-start-screenshots/report.png)
 
 **No run history is kept, so exporting is the only way to keep this report.** Press **Export report…**, choose where to save the Markdown file, then press **Done**.
 

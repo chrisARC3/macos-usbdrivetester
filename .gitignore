@@ -13,5 +13,10 @@ xcuserdata/
 .swiftpm/
 .build/
 
+# Test evidence: logs, BTM dumps and screenshots that name drive serials, this Mac's login items and
+# its owner. Never published; evidence/README.md says what is there and why.
+/evidence/*
+!/evidence/README.md
+
 # Note: scripts/negative-test.sh builds its client into /tmp, not the repo — see the
 # comment in that script for why.

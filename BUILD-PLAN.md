@@ -1,5 +1,7 @@
 # Build Plan: USB Drive Retention & Hard-Fault Tester
 
+> *2026-11-02: the evidence folders this file names moved into the repository as `evidence/`, git-ignored. The paths below stay as written, and [`evidence/README.md`](evidence/README.md) has the old-to-new table.*
+
 **Status:** Draft for execution
 **Date:** 2026-06-25
 **Last amended:** 2026-08-14 — "Working on this project" corrected on **target membership** (the
@@ -183,10 +185,10 @@ through `a063b9d`, and none of them this line; `git log -- BUILD-PLAN.md` is the
 > was written — the inherited notes on Steps 11 and 12 especially. `PROGRESS.md` is the tracker;
 > `CONSTRAINTS.md` is what binds.
 **Source documents:**
-- [Product Brief](USBDriveTester.md)
-- [ADR-001](ADR-001-usb-drive-tester.md) — the 16 Action Items this plan sequences
-- [Functional Requirements](functional-requirements-usb-drive-tester.md) (Baselined 2026-06-25)
-- [Non-Functional Requirements](nonfunctional-requirements-usb-drive-tester.md) (Baselined 2026-06-25)
+- [Product Brief](requirements/product-brief-usb-drive-tester.md)
+- [ADR-001](requirements/ADR-001-usb-drive-tester.md) — the 16 Action Items this plan sequences
+- [Functional Requirements](requirements/functional-requirements-usb-drive-tester.md) (Baselined 2026-06-25)
+- [Non-Functional Requirements](requirements/nonfunctional-requirements-usb-drive-tester.md) (Baselined 2026-06-25)
 
 ### Where everything lives (documentation split 2026-08-11)
 
@@ -2635,7 +2637,7 @@ Ensure all significant events from both executables are emitted to the macOS uni
   > `/usr/bin/log show --predicate 'subsystem == "com.arc3solutions.USBDriveTester"' --info --start '<run start>' --end '<run end>'`
   > into a file under `/Volumes/1TB_UGreen/AI_Stuff/claude-code-folder/USBDriveTester-evidence/step-15/`
   > — beside the repository, on no drive under test — and this item and the first are judged on
-  > that file, not on the live store.
+  > that file, not on the live store. *(2026-11-02: that folder is now `evidence/step-15/`, inside the repository and git-ignored.)*
   > *(2026-10-03: **split the export at every boot inside the window** — a `log show` window that
   > spans a boot ignores `--end` for the later boot and returns its lines up to the newest in the
   > store, measured on macOS 27.0.1 (26A434); `CONSTRAINTS.md` §1.)*
@@ -2871,7 +2873,7 @@ Code-sign both the app and the helper, enable the hardened runtime, and notarize
     - Its dialogs are quoted in the walk's recorded words. Its screenshots are the walk's, cropped
       of the clean Mac's user and computer names. *(2026-11-02, the user's approval of chunk 6's plan: its
       screenshots are only the app's own windows, which show neither name, and macOS's dialogs are
-      described, not pictured.)* *(Written 2026-11-02: `Quick_Start_Guide.md`, with `quick-start/`.)*
+      described, not pictured.)* *(Written 2026-11-02: `Quick_Start_Guide.md`, with `quick-start/`.)* *(Later on 2026-11-02: that folder is now `quick-start-screenshots/`.)*
     - What the walk did not cover, the guide says it did not: a browser download, since only
       AirDrop is walked; a standard (non-admin) user; and a report with failing blocks. The 1 TB
       scratch T5 has none, so a failure is described from the app's own text.

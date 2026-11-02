@@ -4,7 +4,7 @@
 **Date:** 2026-06-25
 **Baselined:** 2026-06-25
 **Last amended:** 2026-09-02 (NFR-INST-4 rehomed — the Full Disk Access check moves to the start of a run)
-**Source documents:** [USBDriveTester.md](USBDriveTester.md), [ADR-001-usb-drive-tester.md](ADR-001-usb-drive-tester.md)
+**Source documents:** [product-brief-usb-drive-tester.md](product-brief-usb-drive-tester.md), [ADR-001-usb-drive-tester.md](ADR-001-usb-drive-tester.md)
 **Companion document:** [Functional Requirements](functional-requirements-usb-drive-tester.md) (Baselined 2026-06-25)
 
 ## Purpose & Scope

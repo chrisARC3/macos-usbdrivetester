@@ -1,5 +1,7 @@
 # Step 15 — the event-set audit (chunk 1)
 
+> *2026-11-02: the evidence folders this file names moved into the repository as `evidence/`, git-ignored. The paths below stay as written, and [`evidence/README.md`](../evidence/README.md) has the old-to-new table.*
+
 > **Written 2026-09-30, read-only, against commit `d59042e`**, helper source hash **`e19b0b3c…`**
 > (unmoved), protocol **v15**, on macOS 27.0.1 (26A434). No source, test, install or drive was
 > touched, and nothing here is a pass. **Findings are reported, not fixed**: each one waits for the
@@ -184,7 +186,7 @@ query that afternoon returned **19** lines where it returned 21 that morning: tw
    (`RunReport.swift`). A dated note in `nonfunctional-requirements-usb-drive-tester.md`.
 2. Gate item 2's evidence is exported the same day, with `log show`, to
    `/Volumes/1TB_UGreen/AI_Stuff/claude-code-folder/USBDriveTester-evidence/step-15/` — beside the
-   repository, on no drive under test — and judged on that file, not on the live store. A dated
+   repository, on no drive under test — and judged on that file, not on the live store. *(2026-11-02: that folder is now `evidence/step-15/`, inside the repository and git-ignored.)* A dated
    note under Step 15's gate in `BUILD-PLAN.md`.
 
 Not option 3, a durable run log written by the app. *What would invalidate the reading:* a macOS

@@ -5,7 +5,7 @@
 **Baselined:** 2026-06-25
 **Last amended:** 2026-08-05 (FR-SAFE-5 withdrawn, FR-SAFE-6 reversed, FR-SAFE-7 moot — the run owns unmount and acquire)
 **Last recorded (no change):** 2026-08-06 (when a BSD name may be used; FR-DEV-3 confirmed under challenge)
-**Source documents:** [USBDriveTester.md](USBDriveTester.md), [ADR-001-usb-drive-tester.md](ADR-001-usb-drive-tester.md)
+**Source documents:** [product-brief-usb-drive-tester.md](product-brief-usb-drive-tester.md), [ADR-001-usb-drive-tester.md](ADR-001-usb-drive-tester.md)
 **Companion document:** [Non-Functional Requirements](nonfunctional-requirements-usb-drive-tester.md) (Baselined 2026-06-25)
 
 ## Purpose & Scope

@@ -85,7 +85,7 @@ each carry one. It names no step, so a step-name grep never reaches it: the comm
 **Walked** line edits it too.
 
 **A measured figure is a status claim too, including in documents that name no step** —
-`nonfunctional-requirements-usb-drive-tester.md` carries several that none of the six blocks
+`requirements/nonfunctional-requirements-usb-drive-tester.md` carries several that none of the six blocks
 reaches. When a measurement moves, grep the bare number and unit, not a phrase around it, as well
 as the sentence; and leave the archived `progress/step-NN.md` copies alone, because those are
 records of what was true.
@@ -102,6 +102,8 @@ says what is live.
 - **The full account of an increment goes in its commit message**, with a summary in `PROGRESS.md`.
   Do not write it at length twice.
 - **Commit straight to `main`. Never push unless asked.**
+- **Evidence goes in `evidence/`, which is git-ignored.** Its logs and screenshots name drive serials, this
+  Mac's login items and its owner. `evidence/README.md` says what each folder is.
 - **The user does the GUI and Xcode clicks.** Verify everything possible headlessly first. Any
   command handed to the user must use **absolute paths** and be pasteable as-is.
 - **Name a drive by its capacity** — "the 4 TB T5 EVO", never a bare "the T5". Three of the

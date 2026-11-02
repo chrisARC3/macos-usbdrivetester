@@ -1,5 +1,7 @@
 # Step 11 — the human checklist
 
+> *2026-11-02: the evidence folders this file names moved into the repository as `evidence/`, git-ignored. The paths below stay as written, and [`evidence/README.md`](../evidence/README.md) has the old-to-new table.*
+
 > **STEP 11 CLOSED 2026-09-05.** Every chunk here was walked and passed, and the step's own
 > verification gate was re-run against the v14 daemon the same day. **This file is now a record
 > rather than a worklist.** ⚠️ **Its passes do not transfer.** If later work re-opens anything Step

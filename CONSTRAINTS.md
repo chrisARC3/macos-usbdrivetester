@@ -684,7 +684,7 @@ and commit `2c41dfc`.
 - **Its signature can carry a secure timestamp — measured 2026-10-09, with the user's approval.**
   Xcode signs with `--timestamp=none`, so a build here carries only *Signed Time*. Re-signed by the
   same identity with `codesign --force --timestamp --preserve-metadata=identifier,entitlements,
-  requirements,flags` — helper first, then the app — a copy of the `4964bfa-dirty` archive's app
+  requirements,flags` — helper first, then the app — a copy of the `4964bfa-dirty` archive's app *(that archive went to the Trash 2026-11-02; this reading stands)*
   got a *Timestamp* from timestamp.apple.com on both binaries (12:55:11 and 12:55:12). Both CDHashes
   came out unchanged (`fd0151b9…`, `d9eeeecc…`), and so did the runtime flag and the helper's
   entitlement; `--verify --deep --strict` was valid, the helper's pin was satisfied, and `spctl`

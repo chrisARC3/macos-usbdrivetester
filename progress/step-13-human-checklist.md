@@ -1,5 +1,7 @@
 # Step 13 — the human checklist
 
+> *2026-11-02: the evidence folders this file names moved into the repository as `evidence/`, git-ignored. The paths below stay as written, and [`evidence/README.md`](../evidence/README.md) has the old-to-new table.*
+
 > **STATUS, 2026-09-29: CHUNK 5 DONE — the walk RESTARTED 2026-09-27: item 0 PASSED 09:44–09:55,
 > chunk 1 PASSED 10:56–11:05 and chunk 2 PASSED 16:18–16:33; chunk 3 PASSED 2026-09-28 14:48–15:25,
 > with 3.4 and 3.3's optional deliberate sleep not walked, by the user's decision. Every chunk of
