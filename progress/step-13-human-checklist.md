@@ -26,7 +26,8 @@
 > 2026-10-10, all four passing on pid 91274, and it was asked the same day; answered the same day, by the user: **not re-walked** — "(a) only" re-walks Step 15's traced full run alone, so item 0 and everything below stay lapsed.)*
 > *(2026-11-01 11:25:35: Step 16's chunk 5g installed artefact `71393567…`, helper `7c6827fd…`. The daemon
 > is pid 4712 since 11:28:05 — *The daemon*. It lapses nothing more here; whether anything is read on it
-> was asked at that chunk's close, `PROGRESS.md`, *Step 16, chunk 5g*.)*
+> was asked at that chunk's close, `PROGRESS.md`, *Step 16, chunk 5g*.)* *(2026-11-02: the user's answer
+> was none, so nothing here is read on it.)*
 >
 > ✅ **Decided 2026-10-05 for Step 15's chunk 5** — the assistant's recommendations, adopted under the
 > user's standing instruction that day. **The run ID's edit does not touch the assertion's path**:

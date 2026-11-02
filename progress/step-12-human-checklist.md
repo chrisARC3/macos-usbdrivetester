@@ -78,7 +78,7 @@
 > day; answered the same day, by the user: **not re-walked** — "(a) only" re-walks Step 15's
 > traced full run alone, so chunks 3 and 4 stay lapsed.)* *(2026-11-01 11:25:35: Step 16's chunk 5g installed
 > artefact `71393567…`, helper `7c6827fd…`, and the daemon is pid 4712 since 11:28:05. It lapses nothing
-> more here; whether anything is walked on it was asked at that chunk's close.)* On a Release install the `Device-loss alert` proof reads `Contents/MacOS/USBDriveTester`:
+> more here; whether anything is walked on it was asked at that chunk's close.)* *(2026-11-02: the user's answer was none, so nothing here is walked on it.)* On a Release install the `Device-loss alert` proof reads `Contents/MacOS/USBDriveTester`:
 > **0** there, 2026-10-09 14:34 — the build carries no hook.
 >
 > ⚠️ **Found 2026-09-10: this block still said *"STATUS: UNWALKED … Nothing here has been run"***,
