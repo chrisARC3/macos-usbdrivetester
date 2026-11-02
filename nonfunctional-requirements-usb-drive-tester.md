@@ -65,9 +65,9 @@ This document specifies the **non-functional requirements** — the quality attr
 | ID | Requirement | Priority | Source |
 |----|-------------|----------|--------|
 | NFR-SEC-1 | Elevated privileges shall be confined to the helper; the GUI shall run wholly unprivileged (principle of least privilege). | M | ADR Decision; FR-ARCH-2 |
-| NFR-SEC-2 | The helper shall accept privileged commands only over the authenticated XPC connection and only after validating that the calling client's code signature was issued under the expected **Team ID**. (Bundle identifier and Apple anchor are not separately pinned; Team-ID match is the accepted bar.) | M | ADR Cons; FR-ARCH-4/5; user decision 2026-06-25 |
+| NFR-SEC-2 | The helper shall accept privileged commands only over the authenticated XPC connection and only after validating that the calling client's code signature chains to Apple's anchor and was issued under the expected **Team ID**. (The bundle identifier is not separately pinned; an Apple-anchored Team-ID match is the accepted bar.) *(Corrected 2026-11-02, Step 16's chunk 6, to what the code pins: `anchor apple generic and certificate leaf[subject.OU] = "5JC55GTLZA"`, `HelperIdentity.codeSigningRequirement`, by the user's decision of 2026-10-09. A Team-ID match without the anchor can be met by a home-made certificate. It said "Bundle identifier and Apple anchor are not separately pinned; Team-ID match is the accepted bar.")* | M | ADR Cons; FR-ARCH-4/5; user decision 2026-06-25 |
 | NFR-SEC-3 | The helper shall expose the minimum XPC interface necessary to perform its function and shall reject unrecognized or malformed messages. | M | ADR Cons; NFR-REL-7 |
-| NFR-SEC-4 | The application and helper shall be code-signed, notarized, and run under the macOS hardened runtime. | M | ADR Pros (notarizable) |
+| NFR-SEC-4 | The application and helper shall be code-signed, notarized, and run under the macOS hardened runtime. **Not met by release 1.0, by the user's decision of 2026-10-09:** both are code-signed and run under the hardened runtime, and neither is notarized, because there is no paid Apple Developer Program membership (`progress/step-16.md`, *Finding, 2026-10-09*). | M | ADR Pros (notarizable) |
 | NFR-SEC-5 | The helper shall be installed, updated, and removed solely via `SMAppService`; the design shall not rely on setuid binaries or deprecated privileged-helper mechanisms. | M | ADR Decision; Option C rejection |
 | NFR-SEC-6 | The tool shall operate entirely locally; device contents shall never be transmitted off the host nor written to logs or reports. | M | Derived (privacy of user data) |
 | NFR-SEC-7 | The application and helper shall request only the entitlements required for their function. | S | ADR Pros (least privilege) |
@@ -131,7 +131,7 @@ This document specifies the **non-functional requirements** — the quality attr
 | ID | Requirement | Priority | Source |
 |----|-------------|----------|--------|
 | NFR-INST-1 | The helper shall register via `SMAppService`, and the GUI shall report registration status clearly, including guiding the user when approval is required (e.g., Login Items in System Settings). | M | ADR Decision; Action Item 2 |
-| NFR-INST-2 | The application shall be distributable as a notarized, hardened-runtime build that launches without Gatekeeper warnings on a clean supported system. | M | ADR Pros (distribution) |
+| NFR-INST-2 | The application shall be distributable as a notarized, hardened-runtime build that launches without Gatekeeper warnings on a clean supported system. **Not met by release 1.0, by the same decision:** the build has the hardened runtime and is not notarized, so macOS refuses its first open until the user approves it, which `RELEASE_NOTES.md` explains. | M | ADR Pros (distribution) |
 | NFR-INST-3 | The tool shall provide a clean way to unregister/remove the privileged helper. | S | Derived (lifecycle of SMAppService daemon) |
 | NFR-INST-4 | The application shall require **Full Disk Access** for its privileged helper in order to open a USB device's raw node, and shall **detect** whether that permission has been granted, report its absence before a run is attempted rather than as a run failure, and guide the user to System Settings › Privacy & Security › Full Disk Access. | M | **Measured 2026-08-01** — see Amendments |
 
@@ -214,7 +214,7 @@ proportion to throughput: ~10.9% at USB 3.2 Gen 2×2 and ~20.6% at USB4/Thunderb
 equal device time near 18.4 GB/s; the daemon would saturate one core near 11.1 GB/s. Neither is
 reachable over USB mass storage today. This is carried as a **release-note item** for Step 16 —
 BUILD-PLAN Step 16, detailed step 7 — because "device-bound" is a claim that weakens with faster
-hardware and the notes should say so rather than imply it is unconditional.
+hardware and the notes should say so rather than imply it is unconditional. *(2026-11-02: `RELEASE_NOTES.md` says so, from the release build's figures of 2026-11-01, one session across all four I/O sizes: 3.126% and 5.390% of one core, scaled to about 25% and 44% at 3.8 GB/s, labelled not measured.)*
 
 ---
 
@@ -669,7 +669,7 @@ not as a tested fact, and nothing in this project claims the app works on macOS 
 
 1. ~~**Performance overhead target (NFR-PERF-3):**~~ **Resolved 2026-06-25** — qualitative "device-bound, not host-bound"; no fixed percentage.
 2. ~~**Metrics refresh cadence (NFR-PERF-5)** and **ETA accuracy tolerance (NFR-PERF-6):**~~ **Resolved 2026-06-25** — refresh at least once per second; ETA qualitative (measured-throughput-derived, converges over time).
-3. ~~**Code-signature validation strictness (NFR-SEC-2):**~~ **Resolved 2026-06-25** — Team-ID match only (bundle identifier / Apple anchor not separately pinned).
+3. ~~**Code-signature validation strictness (NFR-SEC-2):**~~ **Resolved 2026-06-25** — Team-ID match only (bundle identifier / Apple anchor not separately pinned). *(2026-11-02: the code pins the Apple anchor with the Team ID, and NFR-SEC-2's text now says so.)*
 4. ~~**Accessibility commitment (NFR-USE-8):**~~ **Resolved 2026-06-25** — Should / best-effort; not a v1 release gate.
 5. ~~**Localization:**~~ **Resolved 2026-06-25** — English-only for v1; no localization infrastructure (now in Out of Scope).
 6. ~~**Logging verbosity/retention (NFR-OBS):**~~ **Resolved 2026-06-25** — `os_log` events as specified in NFR-OBS-1/2 are sufficient; no user-visible activity log or formal level/retention rules for v1.

@@ -84,7 +84,8 @@ CONTROL_STRING="com.arc3solutions.USBDriveTester"
 #     `files.user-selected.read-only` with ENABLE_USER_SELECTED_FILES (Step 16 chunk 2).
 #   Helper: `com.apple.application-identifier`, which Xcode synthesizes at ProcessProductPackaging
 #     for a tool target with no entitlements file and no profile (Step 16 chunk 2). It is not
-#     requested by the project; its written justification is owed by gate item 2.
+#     requested by the project; its written justification is owed by gate item 2. (Written
+#     2026-11-02: RELEASE_NOTES.md.)
 APP_ALLOWED_ENTITLEMENTS=""
 HELPER_ALLOWED_ENTITLEMENTS="com.apple.application-identifier"
 FORBIDDEN_ENTITLEMENTS="com.apple.security.get-task-allow com.apple.security.files.user-selected.read-only"

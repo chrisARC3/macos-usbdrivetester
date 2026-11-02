@@ -52,9 +52,12 @@ detector**.
 It is **non-destructive by design** — the only data ever written to a location is the data
 just read from it. No test patterns, no known-value overwrites, no scratch areas.
 
-> ### Status: in development — Steps 1–15 of 16 are complete; Step 16 is in progress, without notarization
+> ### Status: all 16 steps are complete, and release 1.0 is out, signed but not notarized
 >
-> Steps 1–15 are complete and committed. **Step 11 (run control: start / pause /
+> **[Download release 1.0](https://github.com/chrisARC3/macos-usbdrivetester/releases/tag/v1.0).** Start with the [Quick Start Guide](Quick_Start_Guide.md), and read the
+> [release notes](RELEASE_NOTES.md): macOS refuses the build's first open until you approve it.
+>
+> Steps 1–16 are complete and committed. **Step 11 (run control: start / pause /
 > resume / stop) closed on 2026-09-05** — all twelve increments landed and gated, its 16-chunk
 > human checklist walked in full, and its verification gate re-run against the current XPC
 > protocol. **Step 12 — device-loss handling — CLOSED on 2026-09-11**, all nine chunks done and
@@ -171,7 +174,7 @@ just read from it. No test patterns, no known-value overwrites, no scratch areas
 > Mac mini, was approved the same day, its item 0.1 passing on this Mac and its items 0.2–3
 > walked there 2026-10-13, 14 and 29 (item 0.2's `ls` row failed, and the walk went on by the
 > user's decision; item 2.3's *Open Login Items…* press rests on the user's account, which neither the log stream
-> nor the persisted log holds, and the button passed when walked again after item 3), its items 4 and 5 passed 2026-10-29, both with departures, and its items 6 and 7 passed 2026-10-31, the 1 TB scratch T5 coming back 2026-11-01, and chunk 5g, the install and the hardware gates here, was approved and done the same day, all four gates passing on that artefact, and no checklist re-walk following it, by the user's decision of 2026-11-02 — and that further testing
+> nor the persisted log holds, and the button passed when walked again after item 3), its items 4 and 5 passed 2026-10-29, both with departures, and its items 6 and 7 passed 2026-10-31, the 1 TB scratch T5 coming back 2026-11-01, and chunk 5g, the install and the hardware gates here, was approved and done the same day, all four gates passing on that artefact, and no checklist re-walk following it, by the user's decision of 2026-11-02, and chunk 6 — the release notes, the Quick Start Guide, the requirements, the gate and release 1.0 — was approved and done the same day, closing the step — and that further testing
 > is on macOS 27 (*Requirements*, below). Until chunk 4's first commit this said chunk 4 "is next"; until its second, "two of
 > the four hardware gates have passed on it, the other two running"; until chunk 5a, "Chunk 5, the
 > walk on a clean second Mac, is next"; until 2026-10-12, "chunk 5b, the walk itself, is
@@ -186,7 +189,7 @@ just read from it. No test patterns, no known-value overwrites, no scratch areas
 > walked there 2026-10-13 and 14"; until the user's answers, the same day, "item 2.3's *Open
 > Login Items…* press is not in the log"; until the persisted log was read, the same day, "which the log
 > stream does not hold"; until the button's walk, the same day, without ", and the button
-> passed when walked again after item 3"; until the record of items 4 and 5, 2026-10-30, without "its items 4 and 5 passed 2026-10-29, both with departures"; until the record of items 6 and 7, 2026-10-31, "and the rest the user's walk there"; and until the drive's return, 2026-11-01, "item 7's last step, the 1 TB scratch T5's return, still open", without chunk 5g; until chunk 5g's first commit, the same day, "is next and needs approval"; until its close, the same day, "with the install done and two of the four gates passed"; and until the user's answer, 2026-11-02, without "and no checklist re-walk following it".)*
+> passed when walked again after item 3"; until the record of items 4 and 5, 2026-10-30, without "its items 4 and 5 passed 2026-10-29, both with departures"; until the record of items 6 and 7, 2026-10-31, "and the rest the user's walk there"; and until the drive's return, 2026-11-01, "item 7's last step, the 1 TB scratch T5's return, still open", without chunk 5g; until chunk 5g's first commit, the same day, "is next and needs approval"; until its close, the same day, "with the install done and two of the four gates passed"; until the user's answer, 2026-11-02, without "and no checklist re-walk following it"; and until the close, the same day, without chunk 6, the heading above ending "Steps 1–15 of 16 are complete; Step 16 is in progress, without notarization", and this block saying "Steps 1–15 are complete and committed".)*
 > **`main` is ahead of that artefact since 2026-10-30: *Owed* (r) and (s) are fixed in source, by the user's decision, and neither fix is in `71393567…`.** **The user decided 2026-11-01 to finish on that artefact, so no other is built, nothing is re-walked, and the release ships without both fixes.** *(Until that decision, without that sentence.)*
 > Before the pause, item 0 passed on 2026-09-13 and
 > chunk 1 on 2026-09-18, on its third walk — the first could not show the reading it was asked for,
@@ -196,7 +199,7 @@ just read from it. No test patterns, no known-value overwrites, no scratch areas
 > warnings and sleep prevention all exist and are exercised on real hardware; sleep prevention's
 > verification gate passed on 2026-09-29, and logging consolidation's on 2026-10-08. Notarization (Step 16)
 > does not exist yet. *(2026-10-09: and Step 16 will not add it, by the author's decision — no paid
-> Apple Developer Program membership; `PROGRESS.md`, *Finding, 2026-10-09*.)* *(Until 2026-10-08 this said "Logging consolidation (Step 15) and notarization
+> Apple Developer Program membership; `PROGRESS.md`, *Finding, 2026-10-09*.)* *(2026-11-02: it closed without it.)* *(Until 2026-10-08 this said "Logging consolidation (Step 15) and notarization
 > (Step 16) do not exist yet" — stale from 2026-09-30, when Step 15's chunk 3 made its first change to
 > the app's logging; found at Step 15's close.)* *(Until 2026-09-29 this paragraph ended "Sleep prevention, logging consolidation
 > and notarization do not yet." — wrong from 2026-09-12, when the assertion was wired. Finding F4 of
@@ -216,8 +219,10 @@ just read from it. No test patterns, no known-value overwrites, no scratch areas
 > six of chunk 3's commits, `bed54e9` to `2086090`, while `BUILD-PLAN.md` was kept current. The
 > **ninth**, and the first in a place already on the list; see `CLAUDE.md` for what that changes.
 >
-> **Nothing is distributed until the whole plan is complete** (Step 16). There is no preview
-> build and no notarized release; every build so far runs on the author's machine.
+> **Release 1.0 is the one distributed build**, published 2026-11-02 at commit `6642488`. It is not notarized.
+> `main` is ahead of it by two cosmetic fixes, which the release notes list. *(Until 2026-11-02: "Nothing is
+> distributed until the whole plan is complete (Step 16). There is no preview build and no notarized release;
+> every build so far runs on the author's machine.")*
 >
 > Current verified state, on Xcode 27.0 since 2026-09-19: **1350 tests / 162 suites / 0 failures**
 > (floor 1350, green 2026-10-30 on Step 16's two cosmetic fixes — 1348 / 162 / 0 on its chunk 5c, 2026-10-12; 1339 / 160 / 0 on its chunk 2, 2026-10-09,
@@ -426,7 +431,7 @@ by hand, rather than being quietly assumed.
 |---|---|
 | [`CONSTRAINTS.md`](CONSTRAINTS.md) | **The highest-value file here.** Measured behaviour that binds design, settled decisions not to re-open, and the lessons already paid for |
 | [`BUILD-PLAN.md`](BUILD-PLAN.md) | The 16-step plan, each step's verification gate, the process gotchas, the test hardware |
-| [`PROGRESS.md`](PROGRESS.md) | The step in progress, and only that |
+| [`PROGRESS.md`](PROGRESS.md) | What stands: no step is in progress |
 | [`ADR-001-usb-drive-tester.md`](ADR-001-usb-drive-tester.md) | The architecture decision record |
 | [`functional-requirements-usb-drive-tester.md`](functional-requirements-usb-drive-tester.md) · [`nonfunctional-requirements-usb-drive-tester.md`](nonfunctional-requirements-usb-drive-tester.md) | The requirements, with dated amendment entries where a decision changed one |
 | [`USBDriveTester/`](USBDriveTester/) | The Xcode project: app target, helper target, test target |

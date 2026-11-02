@@ -7,7 +7,7 @@
 > LOG STREAM NOR THE PERSISTED LOG HOLDS, AND THE BUTTON PASSED WHEN WALKED AGAIN AFTER ITEM 3;
 > ITEMS 4 AND 5 PASSED 2026-10-29, BOTH WITH DEPARTURES; ITEMS 6 AND 7 PASSED 2026-10-31, ITEM 7 WITH DEPARTURES, AND ITS LAST STEP, THE 1 TB SCRATCH T5'S RETURN, DONE 2026-11-01.** It is on the
 > Mac mini the first walk used. **`main` is ahead of the artefact below since 2026-10-30: `PROGRESS.md`'s *Owed* (r)
-> and (s) are fixed in source, so this walk describes `71393567…`, not `main`.** **The user decided 2026-11-01 to finish on that artefact, so no other is built, nothing is re-walked, and the release ships without both fixes.** **Chunk 5g closed the same day: this artefact is installed on the Mac this repository is on, and all four hardware gates passed on it.** **The user decided 2026-11-02 that no checklist re-walk follows that install.** *(Until that answer it was dated 2026-11-01, without that sentence.)* *(Until chunk 5f's approval, the same day, the status said "AND NOT
+> and (s) are fixed in source, so this walk describes `71393567…`, not `main`.** **The user decided 2026-11-01 to finish on that artefact, so no other is built, nothing is re-walked, and the release ships without both fixes.** **Chunk 5g closed the same day: this artefact is installed on the Mac this repository is on, and all four hardware gates passed on it.** **The user decided 2026-11-02 that no checklist re-walk follows that install.** **Chunk 6 closed Step 16 the same day, this artefact being release 1.0, `v1.0`.** *(Until that answer it was dated 2026-11-01, without either sentence; until the close, the same day, without the second.)* *(Until chunk 5f's approval, the same day, the status said "AND NOT
 > YET RE-WALKED. The re-walk is chunk 5f, on the Mac mini the first walk used, and it needs the
 > user's approval before it starts.")* *(Until 2026-10-14 it was dated 2026-10-13 and said
 > "APPROVED BY THE USER THE SAME DAY — ITEM 0.1 PASSED ON THIS MAC, AND THE REST IS NOT YET
@@ -139,7 +139,8 @@ repository. There are two Terminal windows and a screenshot habit.
   - *(Added 2026-10-12.)* The screenshots are also what `Quick_Start_Guide.md` is made from. So
     three screens that are not dialogs are asked for too: the main window with the drive selected
     (4.1), Full Disk Access switched on (4.3), and the run under way (4.4). Item 6.5 asks for its
-    own. Take them uncropped; chunk 6 crops out this Mac's user and computer names.
+    own. Take them uncropped; chunk 6 crops out this Mac's user and computer names. *(2026-11-02: chunk 6 used
+    only the app's own windows, which show neither.)*
 
 **Where the first walk departed, and what the re-walk does instead** *(added 2026-10-13, chunk
 5e; the first walk's Walk record lists them)*:
@@ -1480,7 +1481,8 @@ the install here and the four hardware gates, which needs the user's approval;**
 *(Later on 2026-11-01: 5g was approved, and `71393567…` is installed here since 11:25:35, with the drive's
 serial read as `12345686DAA9` by the first gate — `PROGRESS.md`, *Step 16, chunk 5g*.)* *(Later still, at 5g's
 close: all four hardware gates passed on it, pid 4712. Next is the user's answer on re-walks, then chunk 6.)* *(2026-11-02: the answer was
-none, so next is chunk 6, which needs the user's approval.)*
+none, so next is chunk 6, which needs the user's approval.)* *(Later the same day: chunk 6 was approved and done, and
+the step closed.)*
 
 **Where the walk stands — a snapshot, 2026-10-31 about 14:00, as items 6 and 7 were recorded.** Items
 0–7 are walked. **Two things are open:** the user's decision on another artefact, put to them at this

@@ -16,7 +16,7 @@ way on 2026-08-06, for the same reason, and it worked. That section keeps the **
 |---|---|
 | **CONSTRAINTS.md** (this file) | what binds future work — measured behaviour, settled decisions, lessons |
 | **BUILD-PLAN.md** | the plan, the per-step gates, the process gotchas, the test hardware |
-| **PROGRESS.md** | the step in progress, and only that |
+| **PROGRESS.md** | the step in progress, and only that *(2026-11-02: no step is in progress, so what stands)* |
 | `progress/step-NN.md` | archived history — *why it was done that way*, when that question comes up |
 | the FR / NFR documents | requirements and their amendments; the canonical record of what changed and why |
 
@@ -1488,7 +1488,7 @@ checklist's record of it. The counts are in this paragraph's commit.)*
   here and in the requirements were written as though a stranger would be handed a wrong answer
   about their own hardware. Until Step 16 the reader of every report this tool produces is the
   person who wrote it. A wrong report is still wrong; it is merely being shown to the one person
-  equipped to recognise it.
+  equipped to recognise it. *(2026-11-02: **that time is over.** The plan is complete and release 1.0 is distributed, so a report's reader can now be a stranger. A risk a note here discounted because of this rule reads at full weight.)*
 
   **What it does not change, which is the larger half:**
 
