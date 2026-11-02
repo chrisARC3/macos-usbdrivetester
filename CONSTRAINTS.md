@@ -786,6 +786,12 @@ What it binds:
   over pid 58327, and `codesign --verify 58327` failed — *"the code on disk does not match what
   is running"* — the first reading on a real stale daemon; after the user's kickstart, pid 91274
   read valid at 14:25:24. Same macOS, so the invalidation below is unchanged.
+- **And its limit, seen 2026-11-01:** Step 16's chunk 5g installed a re-signed helper over pid 91274:
+  a new file, `b5b807aa…` to `7c6827fd…`, differing by its signature's timestamp, with the same CDHash,
+  `d9eeeecc…`. `codesign --verify 91274` passed. The check is right, since the running code is the
+  installed code by hash, but **it cannot tell a daemon started from the new file**. After a re-sign,
+  kickstart regardless and read `xpcproxy`'s resolve line. Same macOS, so the invalidation below is
+  unchanged.
 
 **Invalidated by** a new macOS major or minor release, or a change to how the helper is launched
 (its plist's `BundleProgram`, or `SMAppService`'s handling of it).

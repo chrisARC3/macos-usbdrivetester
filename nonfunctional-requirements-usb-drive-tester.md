@@ -324,6 +324,7 @@ changed since `77275be`; `tools/ui-probe`'s diff is its two `prepare` closures.)
 a view source, comment only (*Owed* (g)), and this clause was not annotated at that edit; and
 Step 16's chunk 4 installed the release build at 13:10:48. 615 stays a reading of the 2026-09-24
 build, not re-shown since.)*
+*(2026-11-01: and chunk 5g installed artefact `71393567…` at 11:25:35. Still not re-shown here.)*
 
 ### 2026-09-24 — NFR-USE-9: 1280x800 is the only target, and the window may not be dragged shorter than its content
 

@@ -7,13 +7,13 @@
 > LOG STREAM NOR THE PERSISTED LOG HOLDS, AND THE BUTTON PASSED WHEN WALKED AGAIN AFTER ITEM 3;
 > ITEMS 4 AND 5 PASSED 2026-10-29, BOTH WITH DEPARTURES; ITEMS 6 AND 7 PASSED 2026-10-31, ITEM 7 WITH DEPARTURES, AND ITS LAST STEP, THE 1 TB SCRATCH T5'S RETURN, DONE 2026-11-01.** It is on the
 > Mac mini the first walk used. **`main` is ahead of the artefact below since 2026-10-30: `PROGRESS.md`'s *Owed* (r)
-> and (s) are fixed in source, so this walk describes `71393567…`, not `main`.** **The user decided 2026-11-01 to finish on that artefact, so no other is built, nothing is re-walked, and the release ships without both fixes.** *(Until chunk 5f's approval, the same day, the status said "AND NOT
+> and (s) are fixed in source, so this walk describes `71393567…`, not `main`.** **The user decided 2026-11-01 to finish on that artefact, so no other is built, nothing is re-walked, and the release ships without both fixes.** **Chunk 5g closed the same day: this artefact is installed on the Mac this repository is on, and all four hardware gates passed on it.** *(Until chunk 5f's approval, the same day, the status said "AND NOT
 > YET RE-WALKED. The re-walk is chunk 5f, on the Mac mini the first walk used, and it needs the
 > user's approval before it starts.")* *(Until 2026-10-14 it was dated 2026-10-13 and said
 > "APPROVED BY THE USER THE SAME DAY — ITEM 0.1 PASSED ON THIS MAC, AND THE REST IS NOT YET
 > WALKED.")* *(Until 2026-10-29 it was dated 2026-10-14 and said "ITEMS 0.2–1.3 WALKED 2026-10-13
 > AND 14, WHERE 0.2'S `ls` ROW FAILED AND THE WALK WENT ON BY THE USER'S DECISION, 0.3, 0.4, 1.2 AND
-> 1.3 PASSED, AND 1.1 IS A REFUSAL; THE REST IS NOT YET WALKED.")* *(Until the user's answers, the same day: "2.3 WITHOUT THE GATE'S OPEN LOGIN ITEMS… PRESS, WHICH THE LOG DOES NOT HOLD".)* *(Until the persisted log was read, the same day: "WHICH THE LOG STREAM DOES NOT HOLD".)* *(Until the button's walk, the same day, without ", AND THE BUTTON PASSED WHEN WALKED AGAIN AFTER ITEM 3".)* *(Until the record of items 4 and 5, 2026-10-30, it was dated 2026-10-29 and said "ITEMS 4–7 ARE NOT YET WALKED".)* *(Until the record of items 6 and 7, 2026-10-31, it was dated 2026-10-30 and said "ITEMS 6 AND 7 ARE NOT YET WALKED".)* *(Until the user's decision on the artefact, 2026-11-01, it was dated 2026-10-31, without the sentence saying so.)* *(Until the drive's return, the same day: "AND ITS LAST STEP, THE 1 TB SCRATCH T5'S RETURN, STILL OPEN".)* It walks the release artefact `build/release/6642488/USBDriveTester-1.0-1-6642488.zip`,
+> 1.3 PASSED, AND 1.1 IS A REFUSAL; THE REST IS NOT YET WALKED.")* *(Until the user's answers, the same day: "2.3 WITHOUT THE GATE'S OPEN LOGIN ITEMS… PRESS, WHICH THE LOG DOES NOT HOLD".)* *(Until the persisted log was read, the same day: "WHICH THE LOG STREAM DOES NOT HOLD".)* *(Until the button's walk, the same day, without ", AND THE BUTTON PASSED WHEN WALKED AGAIN AFTER ITEM 3".)* *(Until the record of items 4 and 5, 2026-10-30, it was dated 2026-10-29 and said "ITEMS 4–7 ARE NOT YET WALKED".)* *(Until the record of items 6 and 7, 2026-10-31, it was dated 2026-10-30 and said "ITEMS 6 AND 7 ARE NOT YET WALKED".)* *(Until the user's decision on the artefact, 2026-11-01, it was dated 2026-10-31, without the sentence saying so.)* *(Until the drive's return, the same day: "AND ITS LAST STEP, THE 1 TB SCRATCH T5'S RETURN, STILL OPEN".)* *(Until chunk 5g's close, the same day, without the sentence saying so.)* It walks the release artefact `build/release/6642488/USBDriveTester-1.0-1-6642488.zip`,
 > sha256 `71393567…`, built at chunk 5d from `6642488`: protocol v16, helper source hash
 > `36c3a9e1…`, with chunk 5c's gate fix in it. Every item's **Record:** line was emptied for the
 > re-walk at chunk 5e, and 0.1–7's are filled in. *(Until 2026-10-14: "Every item's **Record:**
@@ -1478,7 +1478,8 @@ the install here and the four hardware gates, which needs the user's approval;**
   `USBDriveTester-rewalk/`, untracked. Installed here is still `ed695b8f…`, until 5g.
 
 *(Later on 2026-11-01: 5g was approved, and `71393567…` is installed here since 11:25:35, with the drive's
-serial read as `12345686DAA9` by the first gate — `PROGRESS.md`, *Step 16, chunk 5g*.)*
+serial read as `12345686DAA9` by the first gate — `PROGRESS.md`, *Step 16, chunk 5g*.)* *(Later still, at 5g's
+close: all four hardware gates passed on it, pid 4712. Next is the user's answer on re-walks, then chunk 6.)*
 
 **Where the walk stands — a snapshot, 2026-10-31 about 14:00, as items 6 and 7 were recorded.** Items
 0–7 are walked. **Two things are open:** the user's decision on another artefact, put to them at this

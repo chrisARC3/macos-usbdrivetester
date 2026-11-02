@@ -24,6 +24,9 @@
 > `.debug.dylib` (item 0's 2026-10-09 note). Nothing below is walked on it; whether any of it is
 > read again is the user's decision, asked when chunk 4's hardware gates close. *(They closed
 > 2026-10-10, all four passing on pid 91274, and it was asked the same day; answered the same day, by the user: **not re-walked** — "(a) only" re-walks Step 15's traced full run alone, so item 0 and everything below stay lapsed.)*
+> *(2026-11-01 11:25:35: Step 16's chunk 5g installed artefact `71393567…`, helper `7c6827fd…`. The daemon
+> is pid 4712 since 11:28:05 — *The daemon*. It lapses nothing more here; whether anything is read on it
+> was asked at that chunk's close, `PROGRESS.md`, *Step 16, chunk 5g*.)*
 >
 > ✅ **Decided 2026-10-05 for Step 15's chunk 5** — the assistant's recommendations, adopted under the
 > user's standing instruction that day. **The run ID's edit does not touch the assertion's path**:
@@ -165,6 +168,7 @@
 > *(2026-10-09: Step 16's chunk 4 installed the release build at 13:10:48, so every pass here
 > lapses again, and the 2026-10-08 re-ticks of Step 13's gate with them; the daemon is **pid
 > 91274** since the user's kickstart at 14:25:11 — *The daemon*, and `PROGRESS.md`, *Step 16, chunk 4*.)*
+> *(2026-11-01: **pid 4712** since 11:28:05, after chunk 5g's install — *The daemon*.)*
 >
 > ⚠️ **This block is a status block about itself.** The tenth stale block in this project was
 > `progress/step-12-human-checklist.md`'s own header, which still said *"UNWALKED … Nothing here has
@@ -288,7 +292,9 @@ there the proof points at the executable; item 0's 2026-10-09 note.)*
 is the 2026-09-19 kickstart's; the current reading is the last dated note under it.)* *(2026-10-08:
 **pid 58327** since 10:29:19, after Step 15's chunk 5 switched the helper off and on in Login
 Items — the last dated note.)* *(2026-10-09: kickstarted by the user at 14:25:11 onto Step 16's
-release helper — **pid 91274**; it is now the last dated note.)*
+release helper — **pid 91274**.)* *(2026-11-01: kickstarted by the user at 11:28:05 onto Step 16's chunk 5g
+helper — **pid 4712**; it is now the last dated note. Until then, "**pid 91274**; it is now the last dated
+note".)*
 
 **Kickstarted 2026-09-19 by the user, at the move to Xcode 27's chunk 3 — after the Xcode 27 build
 was installed and the record was read — and it came up from `/Applications`.** Headless readings,
@@ -385,6 +391,13 @@ xpcproxy[91274]: Resolved (…, FF3ADEC2-…) to program:
 line at 14:25:12.016 saying protocol v16 and the Team-ID requirement; root, ppid 1, `runs = 2`,
 last terminating signal 15; `codesign --verify 91274` valid at 14:25:24 — the code running, not
 only the file. Check for 91274 from here on.)*
+*(2026-11-01: Step 16's chunk 5g installed artefact `71393567…` at 11:25:35 — helper `7c6827fd…`, the same
+CDHash `d9eeeecc…`, so `scripts/install-app.sh`'s check passed on pid 91274 and says nothing about a daemon
+started from the new file. The 2026-10-30 suite runs had pulled BTM's app record to DerivedData; the user's
+launch of the installed app moved it back at 11:26:23.862, and the user's `sfltool dumpbtm` at 11:27 read the
+app and daemon records on `/Applications`, no line naming DerivedData. The user's kickstart at 11:28:05:
+**pid 4712**, `runs = 3`, resolved to `/Applications` at 11:28:05.886, protocol v16 on its own line at
+11:28:05.960. Check for 4712 from here on.)*
 
 **Whether the record has moved since** needs no `sudo`: BTM logs every move. The start time is just
 before the 10:27:22 move, so that line is the first one back, and it is the check that the query
