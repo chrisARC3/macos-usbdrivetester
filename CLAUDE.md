@@ -9,7 +9,7 @@ drift.
 
 | Read | For |
 |---|---|
-| `PROGRESS.md` — the **Current state** block first | Where the work actually is. It holds **one step only**; when a step closes it is archived to `progress/step-NN.md` and the file is re-cut for the next one. If it ever regrows *"Where increment N starts"* blocks, those are dated snapshots and only **Current state** is current |
+| `PROGRESS.md` — the **Current state** block first | Where the work actually is. While a step is open it holds **that step only**; a closed step is archived to `progress/step-NN.md`. If it ever regrows *"Where increment N starts"* blocks, those are dated snapshots and only **Current state** is current |
 | `BUILD-PLAN.md` | The steps, their verification gates, and the build/test/install recipes |
 | `CONSTRAINTS.md` | Measured platform facts, working practice (§2) and the lessons (§3). **Read before designing anything** — most of it was paid for |
 | `progress/step-NN-human-checklist.md` | What only a person at a keyboard can check, and why each item exists. Step 11's is the worked example — 16 chunks — and **its passes do not transfer to later work**. A step that changes behaviour a person must verify needs its own |
@@ -71,7 +71,7 @@ How to grep:
 Each of these was paid for by a stale claim that shipped; the incidents are in the documents'
 dated notes and in this file's git history.
 
-**Three files name the current step**: `README.md`, `PROGRESS.md` (cold start *and* Current state)
+**Three files state where the project stands** (the current step, while one is open): `README.md`, `PROGRESS.md` (cold start *and* Current state)
 and `BUILD-PLAN.md` (**three times** — the block under the title, the *"Status, …"* block under
 `## Sequence overview`, and the gates-and-figures annotation ~120 lines below it). That is **six**
 blocks, and the grep has to find all six.
@@ -79,10 +79,9 @@ blocks, and the grep has to find all six.
 The list of places is a hint; **the grep is the instrument**, and a count in a rule is itself a
 status claim.
 
-**A checklist's status line is a status block about itself** —
-`progress/step-11-human-checklist.md`, `step-12-human-checklist.md` and `step-13-human-checklist.md`
-each carry one. It names no step, so a step-name grep never reaches it: the commit that fills in a
-**Walked** line edits it too.
+**A checklist's status line is a status block about itself** — every
+`progress/step-NN-human-checklist.md` carries one. It names no step, so a step-name grep never
+reaches it: the commit that fills in a **Walked** line edits it too.
 
 **A measured figure is a status claim too, including in documents that name no step** —
 `requirements/nonfunctional-requirements-usb-drive-tester.md` carries several that none of the six blocks
