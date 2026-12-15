@@ -25,20 +25,8 @@ pass — a checklist item, a gate, a hardware script, a mutation round — carri
 2. **what it ran against**: the commit, the protocol version, the helper source hash, or the
    installed app's build time, whichever is the thing that could move underneath it.
 
-The date alone is not enough, and this is not theoretical:
-
-> Checklist **6.3** — *"Cancel and Quit stops at a chunk boundary, releases, quits"* — passed
-> **2026-08-18** and carried that date. Increment 8 made the run report a **sheet** four days
-> later, which silently broke it. Nobody re-walked it for **thirteen days**, because *"chunks 1–7
-> passed in full"* reads like a property when it is a date. What was missing was not a timestamp —
-> it had one — but the build it was true of, and therefore any way to notice that the build had
-> moved.
-
-> Step 11's verification gate items 2, 3 and 5 rest on `run-control-check.sh`, which as of
-> 2026-09-04 had last run **2026-08-24 against a protocol v12 daemon** — and the protocol went to
-> **v14** in increment 11. That row named its protocol, which is exactly why the staleness was
-> findable at all; it was the *second* lapse of that same shape in that same gate, the first being
-> v10 → v12. **Re-run against v14 and passed 2026-09-05.**
+The date alone is not enough: a dated pass can stay broken for weeks once the build moves under it,
+and only the recorded build makes that noticeable.
 
 So when you write a pass down, also write **what would invalidate it**. When you change something,
 grep for passes recorded against it. `CONSTRAINTS.md` §2 states the rule this serves: *a gate that
@@ -58,11 +46,8 @@ How to grep:
   hash — and treat a grep that finds nothing for *every* pattern as a broken instrument, the way a
   zero test total is.
 - **One file can hold several status blocks**, each wording the same state differently; editing the
-  one in front of you is not the check. `BUILD-PLAN.md` has shipped this twice:
-  - **2026-09-05** — it held two known status blocks, 400 lines apart (a third turned up
-    2026-09-19), and Step 12's chunks 1 and 2 updated only the lower one.
-  - **2026-09-13**, found 2026-09-18 — the same again: Step 13's chunk 4 updated the lower block
-    and not the top one, which words the chunks differently from the sentence the grep was for.
+  one in front of you is not the check. `BUILD-PLAN.md` has shipped a half-updated set of blocks
+  more than once.
 - **Grep the sources too, doc comments included** — a claim about what the code does is also
   written on the code.
 - **An install retires the old build's hash everywhere it is named as current** — grep for the
