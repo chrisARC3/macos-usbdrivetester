@@ -59,6 +59,11 @@ export DEVELOPER_DIR="${DEVELOPER_DIR:-/Applications/Development/Xcode.app/Conte
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 PROJECT="$REPO_ROOT/USBDriveTester/USBDriveTester.xcodeproj"
+# Build output lives in the repository since 2026-12-16 (user decision), at USBDriveTester/DerivedData,
+# gitignored, the same place the shared workspace setting points Xcode at
+# (project.xcworkspace/xcshareddata/WorkspaceSettings.xcsettings). Every xcodebuild here passes it
+# explicitly, -showBuildSettings included, so a script and Xcode never read two different trees.
+DERIVED="$REPO_ROOT/USBDriveTester/DerivedData"
 SCHEME="USBDriveTester"
 CONFIG="${1:-Debug}"
 
@@ -73,6 +78,7 @@ trap 'rm -f "$OUTPUT"' EXIT
 # check below, or a partial run that also failed would report only the failure and hide the gap.
 xcodebuild \
     -project "$PROJECT" \
+    -derivedDataPath "$DERIVED" \
     -scheme "$SCHEME" \
     -configuration "$CONFIG" \
     -destination 'platform=macOS,arch=arm64' \

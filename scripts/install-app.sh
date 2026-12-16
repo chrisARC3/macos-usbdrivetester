@@ -45,6 +45,11 @@ export DEVELOPER_DIR="${DEVELOPER_DIR:-/Applications/Development/Xcode.app/Conte
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 PROJECT="$REPO_ROOT/USBDriveTester/USBDriveTester.xcodeproj"
+# Build output lives in the repository since 2026-12-16 (user decision), at USBDriveTester/DerivedData,
+# gitignored, the same place the shared workspace setting points Xcode at
+# (project.xcworkspace/xcshareddata/WorkspaceSettings.xcsettings). Every xcodebuild here passes it
+# explicitly, -showBuildSettings included, so a script and Xcode never read two different trees.
+DERIVED="$REPO_ROOT/USBDriveTester/DerivedData"
 SCHEME="USBDriveTester"
 APPLICATIONS_DEST="/Applications/Utilities/USBDriveTester.app"
 # Where it was installed until 2026-12-16. A copy left here competes for the helper (see below).
@@ -200,8 +205,14 @@ else
     echo "Building scheme '$SCHEME' ($CONFIG)…"
     "$REPO_ROOT/scripts/build.sh" "$CONFIG" >/dev/null
 
-    BPD="$(xcodebuild -showBuildSettings -project "$PROJECT" -scheme "$SCHEME" -configuration "$CONFIG" 2>/dev/null \
+    BPD="$(xcodebuild -showBuildSettings -project "$PROJECT" -derivedDataPath "$DERIVED" -scheme "$SCHEME" -configuration "$CONFIG" 2>/dev/null \
             | awk -F' = ' '/ BUILT_PRODUCTS_DIR =/{print $2; exit}')"
+    # A wrong or empty BUILT_PRODUCTS_DIR must not read as a path: on 2026-09-19 an empty one made
+    # a content proof compare nothing and count 0.
+    if [[ "$BPD" != "$DERIVED"/* ]]; then
+        echo "error: the build settings name a products dir outside $DERIVED: '${BPD}'" >&2
+        exit 1
+    fi
     SRC="$BPD/USBDriveTester.app"
 fi
 
