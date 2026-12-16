@@ -52,9 +52,11 @@ detector**.
 It is **non-destructive by design** — the only data ever written to a location is the data
 just read from it. No test patterns, no known-value overwrites, no scratch areas.
 
-> ### Status: all 16 steps are complete, and release 1.0 is out, signed but not notarized
+> ### Status: release 1.0.1 is out, signed but not notarized (2026-12-16)
 >
-> **[Download release 1.0](https://github.com/chrisARC3/macos-usbdrivetester/releases/tag/v1.0).** Start with the [Quick Start Guide](Quick_Start_Guide.md), and read the
+> **Step 17 — the move to macOS 27.3 and Xcode 27.3, and release 1.0.1 — 2026-12-16.** Release 1.0's certificate was revoked, so a downloaded 1.0 draws a malware warning; **1.0.1** replaces it: `USBDriveTester-1.0.1-2-7dcb356.zip`, sha256 `057c9317…01db`, built from `7dcb356` with Xcode 27.3 (27C47) on macOS 27.3 (26C62), signed by a new Apple Development certificate (SHA-1 `B9:15:01:5B…`, to 2027-12-15) under the same team; every `release.sh` check passed, `spctl` NOT MET as decided. Suite **1352 / 0** on the same source, floor 1352. The 27.3 Full Disk Access steps are in the app's dialog and the notes, app-side only; helper hash `36c3a9e1…` unmoved. Install path on this Mac `/Applications/Utilities`; build output in `USBDriveTester/DerivedData`. **Not done, by the user's decisions:** the four hardware gates and the re-walks on 27.3 (lapsed), and a downloaded copy opened on a second Mac before publishing. The account is in the Step 17 commits and the plan.
+>
+> **[Download release 1.0.1](https://github.com/chrisARC3/macos-usbdrivetester/releases/tag/v1.0.1).** *(Until 2026-12-16 this heading said all 16 steps were complete and release 1.0 out, and linked v1.0.)* Start with the [Quick Start Guide](Quick_Start_Guide.md), and read the
 > [release notes](RELEASE_NOTES.md): macOS refuses the build's first open until you approve it.
 >
 > Steps 1–16 are complete and committed. **Step 11 (run control: start / pause /
@@ -219,7 +221,7 @@ just read from it. No test patterns, no known-value overwrites, no scratch areas
 > six of chunk 3's commits, `bed54e9` to `2086090`, while `BUILD-PLAN.md` was kept current. The
 > **ninth**, and the first in a place already on the list; see `CLAUDE.md` for what that changes.
 >
-> **Release 1.0 is the one distributed build**, published 2026-11-02 at commit `6642488`. It is not notarized.
+> *(2026-12-16: superseded by release 1.0.1, at `7dcb356`, above.)* **Release 1.0 is the one distributed build**, published 2026-11-02 at commit `6642488`. It is not notarized.
 > `main` is ahead of it by two cosmetic fixes, which the release notes list. *(Until 2026-11-02: "Nothing is
 > distributed until the whole plan is complete (Step 16). There is no preview build and no notarized release;
 > every build so far runs on the author's machine.")*
