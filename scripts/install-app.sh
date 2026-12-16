@@ -218,10 +218,22 @@ if ! VERIFY_OUT="$(codesign --verify --deep --strict "$SRC" 2>&1)"; then
 fi
 
 echo "Installing to ${DEST}..."
+# /Applications/Utilities is root:wheel 755, unlike /Applications, which admin users can write:
+# on 2026-12-16 the first install there failed at the `rm` with "Permission denied". When the
+# destination's folder is not writable, ONLY the two steps that write there run under sudo — not
+# the build, which must stay the user's so that it signs from the user's keychain and leaves
+# DerivedData owned by the user. Run as root, ditto keeps the source's owner, so the installed
+# files stay the user's. The `+` form is because macOS's bash 3.2 calls an empty array unbound
+# under `set -u`.
+SUDO=()
+if [[ ! -w "$(dirname "$DEST")" ]]; then
+    echo "  $(dirname "$DEST") is not writable by $(id -un): the remove and the copy run under sudo."
+    SUDO=(sudo)
+fi
 # ditto preserves the code signature and extended attributes; a plain cp -R does not
 # reliably preserve resource forks on all volumes.
-rm -rf "$DEST"
-ditto "$SRC" "$DEST"
+${SUDO[@]+"${SUDO[@]}"} rm -rf "$DEST"
+${SUDO[@]+"${SUDO[@]}"} ditto "$SRC" "$DEST"
 
 echo
 echo "--- Content proof: the installed app against its source ---"
