@@ -1,8 +1,5 @@
 # USBDriveTester 1.0.1 — release notes
 
-> **Draft, 2026-12-16.** The download table is filled in from `scripts/release.sh`'s output once the
-> artefact exists; until then its rows say *to be filled*.
-
 ## Why 1.0.1 exists
 
 **Release 1.0 now draws a malware warning, and 1.0.1 replaces it.** The certificate 1.0 was signed
@@ -32,17 +29,17 @@ USBDriveTester tests a whole USB drive. It reads every block, writes the same by
 
 | | |
 |---|---|
-| File | `USBDriveTester-1.0.1-2-<commit>.zip` *(to be filled)* |
-| SHA-256 | *to be filled* |
+| File | `USBDriveTester-1.0.1-2-7dcb356.zip` |
+| SHA-256 | `057c93170a1936f28cab36097df0a77f9ea94a765134ee791058037cd84401db` |
 | Version | 1.0.1 (2) |
-| Built from | commit *to be filled* |
+| Built from | commit `7dcb356` |
 | Needs | An Apple-silicon Mac and an administrator account |
 | macOS | The build's minimum is 26.0. It was built and tested on 27.3. The walk behind the guide ran on 27.0.1, with release 1.0. |
 
 To check the download:
 
 ```bash
-shasum -a 256 ~/Downloads/USBDriveTester-1.0.1-2-<commit>.zip
+shasum -a 256 ~/Downloads/USBDriveTester-1.0.1-2-7dcb356.zip
 ```
 
 The steps from download to uninstall are in the [Quick Start Guide](https://github.com/chrisARC3/macos-usbdrivetester/blob/main/Quick_Start_Guide.md).
@@ -99,7 +96,7 @@ Not fixed in any build:
 
 ## What was and was not checked
 
-**On 1.0.1**, so far: the automated suite, 1350 tests, passed with Xcode 27.3 on macOS 27.3, on 2026-12-16, before the Full Disk Access text changed. A development build of the same day, installed and run on macOS 27.3, completed one full run on a small USB thumb drive. *(To be completed when the release is built: the release script's checks, and whether a downloaded copy was opened on a second Mac.)*
+**On 1.0.1**, all on 2026-12-16 with Xcode 27.3 on macOS 27.3: the automated suite, 1352 tests, passed on the source this build was made from. The release script's checks passed on the artefact: both binaries signed under Team ID `5JC55GTLZA` with a secure timestamp, the hardened runtime on, the helper's signing requirement satisfied by both and refused to a wrong Team ID, no coverage counters or build-machine paths, Apple silicon only, minimum macOS 26.0. Gatekeeper's assessment (`spctl`) rejects it, as expected for an app that is not notarized. A development build made from the same day's source, before the Full Disk Access text changed, completed one full run on a small USB thumb drive on macOS 27.3.
 
 **Not run on 1.0.1:** the four hardware test scripts, the longer checklists, and granting Full Disk Access for the first time on macOS 27.3. The Full Disk Access steps above follow how 27.3 is documented to work. They have not been walked.
 
