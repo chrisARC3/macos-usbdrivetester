@@ -169,6 +169,33 @@ nonisolated enum RunFailureRemedy: Equatable, CaseIterable {
         case .openFullDiskAccessSettings: return "Cancel Test"
         }
     }
+
+    /// What the user needs to know to carry the remedy out, said under the failure's own text.
+    ///
+    /// ## Why this exists — macOS 27.3 (added 2026-12-16)
+    ///
+    /// macOS 27.3 changed how Full Disk Access is granted. Adding an app with **+** now asks
+    /// *"Choose Folders … Instead of Full Disk Access"*, and **Choose Folders** is the button it
+    /// steers people towards. This app reads and writes a whole drive, not files in folders, so a
+    /// folder grant is the wrong answer; the whole-disk grant is behind **Bypass System
+    /// Protections** and a warning to confirm (TidBITS, 2026-12-08). Not measured here: what a
+    /// folder-only grant does to the helper's open of the raw device. And 27.3 no longer opens the
+    /// Full Disk Access list from a link (194595765): the button lands on Privacy & Security, so the
+    /// text says where to go from there.
+    ///
+    /// Said **here**, app-side, and not in the helper's own message
+    /// (`FullDiskAccessState.explanation`), by the user's decision of 2026-12-16: the helper's
+    /// wording is still right, and changing it would move the helper source hash.
+    var guidance: String {
+        switch self {
+        case .openFullDiskAccessSettings:
+            return "On macOS 27.3 and later: if System Settings opens at Privacy & Security, choose "
+                 + "Full Disk Access there. Press +, choose USBDriveTester, then choose Bypass "
+                 + "System Protections — not Choose Folders, because this app tests the whole "
+                 + "drive, not files in folders — and confirm each warning to turn Full Disk "
+                 + "Access on."
+        }
+    }
 }
 
 /// How an outcome is delivered.

@@ -211,7 +211,7 @@ struct RunControlsView: View {
                 Button("OK", role: .cancel) { }
             }
         } message: { failure in
-            Text(failure.text)
+            Text(failure.dialogText)
         }
     }
 

@@ -345,6 +345,13 @@ final class HelperRegistration {
     /// documented, long-standing one, but it is still a string that could stop working on
     /// a future macOS — hence the failure is logged rather than ignored, and the message
     /// the user sees always names the path in words as well.
+    ///
+    /// **It did stop working, in macOS 27.3** (release notes, 194595765): read on the user's Mac
+    /// 2026-12-16, macOS 27.3 (26C62), it opens the top of Privacy & Security, with Full Disk
+    /// Access listed and not selected, and `NSWorkspace.open` is not expected to report that as a
+    /// failure, so the log line above cannot catch it. Kept, because it still lands one click away
+    /// and on earlier releases it lands on the list itself; Apple publishes no replacement. The
+    /// failure dialog says what to do from there: ``RunFailureRemedy/guidance``.
     static func openFullDiskAccessSettings() {
         let pane = "x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles"
         guard let url = URL(string: pane) else { return }

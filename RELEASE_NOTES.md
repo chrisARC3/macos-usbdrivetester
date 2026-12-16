@@ -1,4 +1,24 @@
-# USBDriveTester 1.0 — release notes
+# USBDriveTester 1.0.1 — release notes
+
+> **Draft, 2026-12-16.** The download table is filled in from `scripts/release.sh`'s output once the
+> artefact exists; until then its rows say *to be filled*.
+
+## Why 1.0.1 exists
+
+**Release 1.0 now draws a malware warning, and 1.0.1 replaces it.** The certificate 1.0 was signed
+with has been revoked, so macOS treats a downloaded 1.0 as malware and will not open it. 1.0.1 is
+signed with a new certificate under the same Team ID, `5JC55GTLZA`, issued 2026-12-15.
+
+What else changed since 1.0:
+
+- **Full Disk Access on macOS 27.3.** 27.3 changed how the permission is granted, and the app's
+  *Open Full Disk Access Settings…* button now lands on Privacy & Security instead of the Full Disk
+  Access list. The dialog now says what to do from there, including the step 27.3 makes easy to get
+  wrong: choose **Bypass System Protections**, not **Choose Folders**. This app tests the whole
+  drive, not files in folders.
+- The two fixes 1.0 listed as *in the source but not in this build* are in 1.0.1 (below).
+- Built with Xcode 27.3 against the macOS 27.3 SDK.
+
 
 USBDriveTester tests a whole USB drive. It reads every block, writes the same bytes back, reads them again and compares, with caching bypassed. That refreshes charge retention and finds hard faults. It needs a privileged helper, because only the helper can open a drive's raw device.
 
@@ -12,17 +32,17 @@ USBDriveTester tests a whole USB drive. It reads every block, writes the same by
 
 | | |
 |---|---|
-| File | `USBDriveTester-1.0-1-6642488.zip` |
-| SHA-256 | `713935672b5c4811b9d8fa015bece801270126d36de64d1937e9918c09daf9c6` |
-| Version | 1.0 (1) |
-| Built from | commit `6642488` |
+| File | `USBDriveTester-1.0.1-2-<commit>.zip` *(to be filled)* |
+| SHA-256 | *to be filled* |
+| Version | 1.0.1 (2) |
+| Built from | commit *to be filled* |
 | Needs | An Apple-silicon Mac and an administrator account |
-| macOS | The build's minimum is 26.0. The walk behind the guide ran on 27.0.1. |
+| macOS | The build's minimum is 26.0. It was built and tested on 27.3. The walk behind the guide ran on 27.0.1, with release 1.0. |
 
 To check the download:
 
 ```bash
-shasum -a 256 ~/Downloads/USBDriveTester-1.0-1-6642488.zip
+shasum -a 256 ~/Downloads/USBDriveTester-1.0.1-2-<commit>.zip
 ```
 
 The steps from download to uninstall are in the [Quick Start Guide](https://github.com/chrisARC3/macos-usbdrivetester/blob/main/Quick_Start_Guide.md).
@@ -37,7 +57,7 @@ The app and its helper are signed with an Apple Development certificate under Te
 
 The app has no entitlements. The helper has one, `com.apple.application-identifier`, which Xcode adds by itself when it signs a command-line tool that has no entitlements file and no provisioning profile. The project does not request it, and the helper ran with it on the walk's Mac.
 
-The signing certificate expires on 2027-05-06. The build carries a secure timestamp, but whether it still launches, and whether the helper still accepts it, after that date is not known and cannot be measured before then.
+The signing certificate expires on 2027-12-15. The build carries a secure timestamp, but whether it still launches, and whether the helper still accepts it, after that date is not known and cannot be measured before then.
 
 ## What the log names
 
@@ -65,12 +85,12 @@ Scaled in proportion from the figures above, and **not measured**:
 
 A run stays limited by the drive on every transport this tool is likely to meet.
 
+## Fixed since 1.0
+
+- During a run, the main window's note could say devices had connected or disconnected when the only change was the run's own unmount.
+- The `run report exported` log line called its count `bytes`, and it counted characters. The report itself was unaffected.
+
 ## What this build still does
-
-Fixed in the source on `main` after this build was made, and **not in it**:
-
-- During a run, the main window's note can say devices have connected or disconnected when the only change was the run's own unmount.
-- The `run report exported` log line calls its count `bytes`, and it counts characters. The report itself is unaffected.
 
 Not fixed in any build:
 
@@ -79,7 +99,11 @@ Not fixed in any build:
 
 ## What was and was not checked
 
-On this build, the whole path was walked once on a Mac mini on macOS 27.0.1: a copy that arrived by AirDrop, the first open, the helper's approval, Full Disk Access, a full run on a 1 TB portable SSD, the report's export, the uninstall and the app's removal. That Mac had approved an earlier build of this app. The four hardware test scripts also passed on it on a development Mac.
+**On 1.0.1**, so far: the automated suite, 1350 tests, passed with Xcode 27.3 on macOS 27.3, on 2026-12-16, before the Full Disk Access text changed. A development build of the same day, installed and run on macOS 27.3, completed one full run on a small USB thumb drive. *(To be completed when the release is built: the release script's checks, and whether a downloaded copy was opened on a second Mac.)*
+
+**Not run on 1.0.1:** the four hardware test scripts, the longer checklists, and granting Full Disk Access for the first time on macOS 27.3. The Full Disk Access steps above follow how 27.3 is documented to work. They have not been walked.
+
+**On release 1.0**, the whole path was walked once on a Mac mini on macOS 27.0.1: a copy that arrived by AirDrop, the first open, the helper's approval, Full Disk Access, a full run on a 1 TB portable SSD, the report's export, the uninstall and the app's removal. That Mac had approved an earlier build of this app. The four hardware test scripts also passed on it on a development Mac.
 
 Not walked on this build:
 

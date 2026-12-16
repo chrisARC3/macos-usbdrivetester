@@ -189,6 +189,31 @@ struct OutcomePresentationTests {
         #expect(OutcomeOperation.fullDiskAccess.failureTitle.contains("Full Disk Access"))
     }
 
+    // MARK: macOS 27.3's Full Disk Access (2026-12-16)
+
+    /// The grant 27.3 steers people towards, *Choose Folders*, is the wrong one for an app that
+    /// tests a whole drive, and the whole-disk grant is behind *Bypass System Protections*. The
+    /// guidance names both, and names where the button now lands.
+    @Test func theFullDiskAccessGuidanceNamesTheWholeDiskGrantAndTheTrap() {
+        let guidance = RunFailureRemedy.openFullDiskAccessSettings.guidance
+        #expect(guidance.contains("Bypass System Protections"))
+        #expect(guidance.contains("not Choose Folders"))
+        #expect(guidance.contains("Full Disk Access"))
+        #expect(guidance.contains("Privacy & Security"))
+    }
+
+    /// The dialog shows the failure's own words first and the guidance under them, and a failure
+    /// with no remedy shows its words alone, unchanged.
+    @Test func theDialogTextAddsGuidanceOnlyWhenThereIsARemedy() {
+        let plain = RunFailureMessage(title: "t", text: "The helper did not answer.")
+        #expect(plain.dialogText == "The helper did not answer.")
+
+        let withRemedy = RunFailureMessage(title: "t", text: "Needs Full Disk Access.",
+                                           remedy: .openFullDiskAccessSettings)
+        #expect(withRemedy.dialogText.hasPrefix("Needs Full Disk Access.\n\n"))
+        #expect(withRemedy.dialogText.hasSuffix(RunFailureRemedy.openFullDiskAccessSettings.guidance))
+    }
+
     // MARK: The log
 
     /// The route is recorded, so which path ran is recoverable after the fact rather than

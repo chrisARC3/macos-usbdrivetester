@@ -65,6 +65,12 @@ The first Start on a Mac stops here, before anything is written, and the drive s
 
 ![The app's alert saying Full Disk Access has not been granted, with Open Full Disk Access Settings and Cancel Test buttons](quick-start-screenshots/full-disk-access.png)
 
+> **On macOS 27.3 and later** *(added 2026-12-16; not walked)*: the button opens **Privacy &
+> Security** instead of the list, so choose **Full Disk Access** there. To add the app, press **+**,
+> choose USBDriveTester, then choose **Bypass System Protections**, not **Choose Folders**, and
+> confirm each warning. This app tests the whole drive, not files in folders. Then carry on from
+> step 3.
+
 1. Press **Open Full Disk Access Settings…**. System Settings opens at that list.
 2. Switch USBDriveTester on. On the walk it was already listed, switched off. If it is not listed, add `/Applications/USBDriveTester.app` with the plus button.
 3. Authenticate when asked.

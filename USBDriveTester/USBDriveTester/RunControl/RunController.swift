@@ -158,6 +158,14 @@ nonisolated struct RunFailureMessage: Equatable {
     /// remedy exists it comes from ``OutcomeOperation/remedy``, which is where "which failures have
     /// a fix" is decided for the whole app.
     var remedy: RunFailureRemedy? = nil
+
+    /// The dialog's body: the failure's own text, and under it what the remedy needs the user to
+    /// know (``RunFailureRemedy/guidance``) when there is a remedy. A value, so a test can read it;
+    /// an `.alert` cannot be rendered.
+    var dialogText: String {
+        guard let remedy else { return text }
+        return text + "\n\n" + remedy.guidance
+    }
 }
 
 // MARK: - The controller
