@@ -71,6 +71,11 @@ export DEVELOPER_DIR="${DEVELOPER_DIR:-/Applications/Development/Xcode.app/Conte
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 PROJECT="$REPO_ROOT/USBDriveTester/USBDriveTester.xcodeproj"
+# Build output lives in the repository since 2026-12-16 (user decision), at USBDriveTester/DerivedData,
+# gitignored, the same place the shared workspace setting points Xcode at
+# (project.xcworkspace/xcshareddata/WorkspaceSettings.xcsettings). Every xcodebuild here passes it
+# explicitly, -showBuildSettings included, so a script and Xcode never read two different trees.
+DERIVED="$REPO_ROOT/USBDriveTester/DerivedData"
 SCHEME="USBDriveTester"
 PIN_SOURCE="$REPO_ROOT/USBDriveTester/USBDriveTester/Shared/TesterControl.swift"
 HELPER_NAME="com.arc3solutions.USBDriveTester.Helper"
@@ -167,6 +172,7 @@ echo "Archiving scheme '$SCHEME' (Release) — the log is $OUT/archive.log"
 # -allowProvisioningUpdates as in build.sh: automatic signing under the Personal Team.
 if ! xcodebuild \
         -project "$PROJECT" \
+        -derivedDataPath "$DERIVED" \
         -scheme "$SCHEME" \
         -configuration Release \
         -destination 'generic/platform=macOS' \

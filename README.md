@@ -376,6 +376,10 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer scripts/build.sh Debug
 
 ## Installing the helper
 
+Build output goes to `USBDriveTester/DerivedData` inside the repository since 2026-12-16 (user
+decision; gitignored), for Xcode through the shared workspace setting and for every script through
+`-derivedDataPath`. Until then it was Xcode's default under `~/Library/Developer/Xcode/DerivedData`.
+
 Install the app to `/Applications/Utilities` before registering the daemon *(`/Applications` until
 2026-12-16, when the user moved it; `install-app.sh` refuses to install while a copy remains at the
 old path)*:
