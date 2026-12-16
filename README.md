@@ -376,7 +376,9 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer scripts/build.sh Debug
 
 ## Installing the helper
 
-Install the app to `/Applications` before registering the daemon:
+Install the app to `/Applications/Utilities` before registering the daemon *(`/Applications` until
+2026-12-16, when the user moved it; `install-app.sh` refuses to install while a copy remains at the
+old path)*:
 
 ```bash
 scripts/install-app.sh Debug

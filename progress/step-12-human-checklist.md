@@ -82,6 +82,7 @@
 > artefact `71393567…`, helper `7c6827fd…`, and the daemon is pid 4712 since 11:28:05. It lapses nothing
 > more here; whether anything is walked on it was asked at that chunk's close.)* *(2026-11-02: the user's answer was none, so nothing here is walked on it.)* On a Release install the `Device-loss alert` proof reads `Contents/MacOS/USBDriveTester`:
 > **0** there, 2026-10-09 14:34 — the build carries no hook.
+> *(⚠️ 2026-12-16: lapsed. That install is gone and no daemon runs; the Mac is on macOS 27.3. `PROGRESS.md`, *Installed app*.)*
 >
 > ⚠️ **Found 2026-09-10: this block still said *"STATUS: UNWALKED … Nothing here has been run"***,
 > through three chunks' walks and thirteen commits to this very file. It names no step, so the grep

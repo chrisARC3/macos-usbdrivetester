@@ -115,7 +115,7 @@ through `a063b9d`, and none of them this line; `git log -- BUILD-PLAN.md` is the
 > ⚠️ **2026-10-01: the source is protocol v16 and helper source hash `36c3a9e1…`**, both moved by
 > Step 15's chunk 4 (the run ID); the installed helper is still v15, `ac4d5208…`, until chunk 5's
 > install. *(2026-10-05: that install came at 09:40 — helper `4a2c642e…`, protocol v16; the daemon
-> runs it from the user's kickstart, still owed when this was written.)* *(It came at 10:49:36: pid 33239, on v16; the four hardware gates passed on it 11:11–13:06.)* *(⚠️ 2026-10-09: lapsed again at Step 16's chunk 4 install, the release helper `b5b807aa…`; the four re-ran on it, pid 91274, 2026-10-09 14:27 to 2026-10-10 11:46, and all four passed with 2026-10-05's counts — `PROGRESS.md`, *Step 16, chunk 4*.)* *(⚠️ 2026-11-01: lapsed again at Step 16's chunk 5g install, the release helper `7c6827fd…`; re-run on it, pid 4712, 11:30 to 21:51 the same day, and all four passed with chunk 4's counts — `PROGRESS.md`, *Step 16, chunk 5g*.)* *(It said "the four are being re-run on it" until that chunk's close.)* What follows is this block as it stood from 2026-09-07:
+> runs it from the user's kickstart, still owed when this was written.)* *(It came at 10:49:36: pid 33239, on v16; the four hardware gates passed on it 11:11–13:06.)* *(⚠️ 2026-10-09: lapsed again at Step 16's chunk 4 install, the release helper `b5b807aa…`; the four re-ran on it, pid 91274, 2026-10-09 14:27 to 2026-10-10 11:46, and all four passed with 2026-10-05's counts — `PROGRESS.md`, *Step 16, chunk 4*.)* *(⚠️ 2026-11-01: lapsed again at Step 16's chunk 5g install, the release helper `7c6827fd…`; re-run on it, pid 4712, 11:30 to 21:51 the same day, and all four passed with chunk 4's counts — `PROGRESS.md`, *Step 16, chunk 5g*.)* *(It said "the four are being re-run on it" until that chunk's close.)* *(⚠️ 2026-12-16: lapsed. That install is gone and no daemon runs; the Mac is on macOS 27.3. `PROGRESS.md`, *Installed app*.)* What follows is this block as it stood from 2026-09-07:
 > **The protocol is v15** (chunk 3,
 > 2026-09-05) **and the helper source hash is `e19b0b3c…`, moved by chunk 7b** — chunks 4, 5 and 6
 > did not move it, all three being app target only, and 7b did because `InMemoryBlockDevice` is a
@@ -137,6 +137,7 @@ through `a063b9d`, and none of them this line; `git log -- BUILD-PLAN.md` is the
 > and `run-control-check.sh` 14/0, *pre-flight PASSED*, 2026-10-10 11:46 — all four passed, the
 > counts of 2026-10-05; `PROGRESS.md`, *Step 16, chunk 4*.)* *(It said "retention and run control
 > running" until chunk 4's close.)* *(⚠️ 2026-11-01: lapsed again at Step 16's chunk 5g install, the release helper `7c6827fd…`; re-run on it, pid 4712, 11:30 to 21:51 the same day, and all four passed with chunk 4's counts — `PROGRESS.md`, *Step 16, chunk 5g*.)* *(It said "the four are being re-run on it" until that chunk's close.)*
+> *(⚠️ 2026-12-16: lapsed. That install is gone and no daemon runs; the Mac is on macOS 27.3. `PROGRESS.md`, *Installed app*.)*
 >
 > ⚠️ **This block said "Step 12 … is UNSTARTED. The protocol is v14" until 2026-09-05, through
 > chunks 1 and 2**, because the *other* status block 400 lines below it was the one being edited
@@ -753,10 +754,11 @@ simulation-first still applies wherever the plan calls for it.
 > the four gates re-run after the user's kickstart — `PROGRESS.md`, *Chunk 5*.)* *(The kickstart came
 > at 10:49:36 — pid 33239, protocol v16; the gates are next.)* *(They ran 11:11–13:06 and all four
 > passed, the same counts as 2026-09-19.)* *(⚠️ 2026-10-09: lapsed at Step 16's chunk 4 install, a
-> re-signed release helper; re-run on it, pid 91274, 2026-10-09 to 2026-10-10, and all four passed — `PROGRESS.md`, *Step 16, chunk 4*.)* *(⚠️ 2026-11-01: lapsed again at Step 16's chunk 5g install, the release helper `7c6827fd…`; re-run on it, pid 4712, 11:30 to 21:51 the same day, and all four passed with chunk 4's counts — `PROGRESS.md`, *Step 16, chunk 5g*.)* *(It said "the four are being re-run on it" until that chunk's close.)* *(2026-11-02: no checklist re-walk follows, by the user's decision — `progress/step-16.md`, *Step 16, chunk 5g*.)* *(2026-11-02: Step 16 closed the same day with these four standing on `71393567…`, pid 4712. Another install lapses them.)* As this block stood from 2026-09-07:
+> re-signed release helper; re-run on it, pid 91274, 2026-10-09 to 2026-10-10, and all four passed — `PROGRESS.md`, *Step 16, chunk 4*.)* *(⚠️ 2026-11-01: lapsed again at Step 16's chunk 5g install, the release helper `7c6827fd…`; re-run on it, pid 4712, 11:30 to 21:51 the same day, and all four passed with chunk 4's counts — `PROGRESS.md`, *Step 16, chunk 5g*.)* *(It said "the four are being re-run on it" until that chunk's close.)* *(2026-11-02: no checklist re-walk follows, by the user's decision — `progress/step-16.md`, *Step 16, chunk 5g*.)* *(2026-11-02: Step 16 closed the same day with these four standing on `71393567…`, pid 4712. Another install lapses them.)* *(⚠️ 2026-12-16: lapsed. That install is gone and no daemon runs; the Mac is on macOS 27.3. `PROGRESS.md`, *Installed app*.)* As this block stood from 2026-09-07:
 > The helper's source hash is **`e19b0b3c…`** — it moved at chunk 1, at chunk 3 and at **chunk 7b**,
 > **not** at chunks 4, 5 or 6, all app target only; and **all four hardware gate results lapsed at
 > chunk 1**, so 7b's move costs nothing that was not already owed. See `PROGRESS.md`.
+> *(⚠️ 2026-12-16: lapsed. That install is gone and no daemon runs; the Mac is on macOS 27.3. `PROGRESS.md`, *Installed app*.)*
 >
 > ⚠️ **Until 2026-09-05 this block said "Status, 2026-09-02 … increments 1–10 are done, 11 and 12
 > remain", protocol v12, helper hash `73990c90…`** — three days and two increments stale, and

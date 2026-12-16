@@ -30,6 +30,7 @@
 > is pid 4712 since 11:28:05 — *The daemon*. It lapses nothing more here; whether anything is read on it
 > was asked at that chunk's close, `PROGRESS.md`, *Step 16, chunk 5g*.)* *(2026-11-02: the user's answer
 > was none, so nothing here is read on it.)*
+> *(⚠️ 2026-12-16: lapsed. That install is gone and no daemon runs; the Mac is on macOS 27.3. `PROGRESS.md`, *Installed app*.)*
 >
 > ✅ **Decided 2026-10-05 for Step 15's chunk 5** — the assistant's recommendations, adopted under the
 > user's standing instruction that day. **The run ID's edit does not touch the assertion's path**:

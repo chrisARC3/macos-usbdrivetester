@@ -476,7 +476,8 @@ Apple and both were found only because someone pressed the button.
     *Measured with a dump on 2026-09-18 — see* The reverse direction, *below.*
   - **So read the record before a kickstart, and the resolve line after.** The app record — in the
     dump's `Records for UID -2` section, uuid `226468B0-…`, the one listing the helper under
-    `Embedded Item Identifiers` — must name `/Applications/USBDriveTester.app`. ⚠️ **Its number is
+    `Embedded Item Identifiers` — must name `/Applications/USBDriveTester.app` *(since 2026-12-16,
+    `/Applications/Utilities/USBDriveTester.app`, the install path the user chose that day)*. ⚠️ **Its number is
     not an identifier — corrected 2026-09-27:** this said "Record #11", and the dump numbers records
     by position within each UID section. The app record was #11 through 2026-09-19 and #12 on
     2026-09-27, when #11 was Epson's `RemotePrintIODaemon.app`; and the UID 501 section's #51
