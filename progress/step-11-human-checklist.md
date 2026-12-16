@@ -76,6 +76,7 @@
 > daemon is pid 4712. It lapses nothing more here, and nothing here is walked on it unless the user says
 > so — asked at that chunk's close, `PROGRESS.md`, *Step 16, chunk 5g*.)* *(2026-11-02: the user's answer
 > was none, so nothing here is walked on it.)*
+> *(⚠️ 2026-12-16: lapsed. That install is gone and no daemon runs; the Mac is on macOS 27.3. `PROGRESS.md`, *Installed app*.)*
 
 > ⚠️ **2026-09-24 — chunk 11's item 6 diagnosed and fixed headlessly; nothing re-walked yet.**
 > *(✅ 2026-09-25: re-walked — 11.6, 9.2, 9.3 and 9.6 passed on the build that carries the fix, and

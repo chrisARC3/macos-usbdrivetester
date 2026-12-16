@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-# install-app.sh — install the app to /Applications: a fresh build, or a release artefact.
+# install-app.sh — install the app to /Applications/Utilities: a fresh build, or a release artefact.
 #
 # Why this exists
 # ---------------
@@ -12,8 +12,10 @@
 # cleanup for a wedged Background Task Management record is `sfltool resetbtm`, which
 # resets it for EVERY app on the machine.
 #
-# Installing to a stable /Applications path avoids the whole problem: rebuild, re-run
-# this script, and the registration keeps pointing at the same place.
+# Installing to a stable path avoids the whole problem: rebuild, re-run this script, and the
+# registration keeps pointing at the same place. The path is /Applications/Utilities since
+# 2026-12-16, by the user's decision; it was /Applications until then, and an old copy there is
+# refused below, because two installed copies compete for the helper's BTM record.
 #
 # Usage: scripts/install-app.sh [Debug|Release]
 #        scripts/install-app.sh --artefact <USBDriveTester-….zip | USBDriveTester.app>
@@ -26,8 +28,8 @@
 #   --check-daemon install nothing; say whether the running daemon is the installed helper's code.
 #                  Run it after `launchctl kickstart`.
 #   --dest <path>  FOR TESTING THIS SCRIPT: install to <path> (an .app path) instead of
-#                  /Applications/USBDriveTester.app. The daemon is not checked, because it does not
-#                  run from there.
+#                  /Applications/Utilities/USBDriveTester.app. The daemon is not checked, because
+#                  it does not run from there.
 #
 # Every install ends with a CONTENT PROOF: the installed tree is compared with its source by
 # `diff -r`, and the files a person matches against a record are hashed — the code and the helper.
@@ -44,10 +46,12 @@ export DEVELOPER_DIR="${DEVELOPER_DIR:-/Applications/Development/Xcode.app/Conte
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 PROJECT="$REPO_ROOT/USBDriveTester/USBDriveTester.xcodeproj"
 SCHEME="USBDriveTester"
-APPLICATIONS_DEST="/Applications/USBDriveTester.app"
+APPLICATIONS_DEST="/Applications/Utilities/USBDriveTester.app"
+# Where it was installed until 2026-12-16. A copy left here competes for the helper (see below).
+OLD_DEST="/Applications/USBDriveTester.app"
 HELPER_REL="Contents/MacOS/com.arc3solutions.USBDriveTester.Helper"
 
-usage() { sed -n '18,30p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; }
+usage() { sed -n '20,32p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; }
 
 CONFIG=""
 ARTEFACT=""
@@ -157,6 +161,15 @@ if [[ "$CHECK_ONLY" -eq 1 ]]; then
     exit $?
 fi
 
+# A second installed copy at the old path is refused rather than left to compete: BTM ties the
+# helper to whichever copy of the app last asked for it (CONSTRAINTS.md §1, *The reverse
+# direction*), so two copies make the daemon's next launch depend on which one was opened last.
+if [[ "$DEST" == "$APPLICATIONS_DEST" && -e "$OLD_DEST" ]]; then
+    echo "error: an old copy is installed at $OLD_DEST." >&2
+    echo "       Unregister the helper from it, quit it and move it to the Trash, then re-run." >&2
+    exit 1
+fi
+
 if pgrep -x "USBDriveTester" >/dev/null 2>&1; then
     echo "error: USBDriveTester is running. Quit it first, or the bundle will be" >&2
     echo "       replaced underneath a live process." >&2
@@ -256,7 +269,7 @@ if [[ "$DEST" != "$APPLICATIONS_DEST" ]]; then
     exit 0
 fi
 
-echo "Installed. Launch it from /Applications and use the Step 3 panel to register."
+echo "Installed. Launch it from /Applications/Utilities and use the Step 3 panel to register."
 echo
 echo "--- The helper daemon ---"
 check_daemon || true

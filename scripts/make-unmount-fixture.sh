@@ -202,6 +202,6 @@ cat <<EOF
 Fixture built. EFI is partition 1 and should be UNMOUNTED — that is the trap the
 rollback must not spring.
 
-Next: launch /Applications/USBDriveTester.app, select this drive (serial $SERIAL),
+Next: launch /Applications/Utilities/USBDriveTester.app, select this drive (serial $SERIAL),
 and run the three cases in progress/step-10.md, "the unmount rollback, verified".
 EOF

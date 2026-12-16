@@ -74,7 +74,7 @@ INTERVAL=0.25
 DURATION=0
 HEARTBEAT=60
 PROCESS_NAME="USBDriveTester"
-INSTALLED_PREFIX="/Applications/USBDriveTester.app/"
+INSTALLED_PREFIX="/Applications/Utilities/USBDriveTester.app/"  # /Applications/ until 2026-12-16
 
 while [[ $# -gt 0 ]]; do
     case "$1" in
